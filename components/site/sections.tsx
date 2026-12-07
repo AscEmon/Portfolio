@@ -208,7 +208,7 @@ function AppRow({ app }: { app: AppEntry }) {
 
 export function Work() {
   return (
-    <Section id="work" title="Featured work" intro="Open source, with real numbers and honest limitations.">
+    <Section id="work" title="Featured work" intro="Open source and production work, with real numbers and honest limitations.">
       <div className="grid gap-6 md:grid-cols-2">
         {featured.map((item) => (
           <Card key={item.title} className="flex flex-col">
@@ -227,13 +227,19 @@ export function Work() {
                     </Badge>
                   ))}
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {item.links.map((link) => (
-                    <ExternalLinkButton key={link.href} href={link.href}>
-                      {link.label}
-                    </ExternalLinkButton>
-                  ))}
-                </div>
+                {item.links.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {item.links.map((link) => (
+                      <ExternalLinkButton key={link.href} href={link.href}>
+                        {link.label}
+                      </ExternalLinkButton>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-muted-foreground">
+                    Private codebase. Happy to walk through the design in an interview.
+                  </p>
+                )}
               </div>
             </CardContent>
           </Card>

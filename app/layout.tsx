@@ -41,6 +41,7 @@ const personJsonLd = {
     "Mining software repositories",
     "Mobile security",
     "Flutter",
+    "Backend development (Node.js)",
     "CI/CD",
     "On-device LLM security",
     "NLP",

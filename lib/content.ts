@@ -21,7 +21,7 @@ export const profile = {
     "Software Engineering for AI · Mobile Security · CI/CD · On-Device LLM",
   roleLine: "Senior Software Specialist at SSL Wireless · Dhaka, Bangladesh",
   summary:
-    "I design security-first mobile systems for banking and fintech, automate the CI/CD pipelines around them, and research how LLMs behave on real software-engineering data. I lead by turning team practice into tools and standards that other engineers then ship with.",
+    "I design security-first mobile systems for banking and fintech, automate the CI/CD pipelines around them, and research how LLMs behave on real software-engineering data. I am also comfortable on the backend (Node.js, MongoDB, real-time Socket.IO). I lead by turning team practice into tools and standards that other engineers then ship with.",
   openTo: [
     "Senior mobile engineering",
     "Mobile security",
@@ -142,6 +142,49 @@ export const featured: Featured[] = [
     links: [
       { label: "Repository", href: "https://github.com/AscEmon/ci-doctor" },
     ],
+  },
+  {
+    title: "Multi-bank merchant-acquiring platform",
+    kicker: "Production · Banking · Architecture and security",
+    description:
+      "The architecture behind a merchant-acquiring app delivered to six commercial banks, each on its own codebase and release cycle.",
+    highlights: [
+      "One Clean Architecture pattern (feature-layered modules, dependency injection) generated per bank with ssl_cli. The banks were split out of an original white-label codebase once compliance obligations and release cycles diverged.",
+      "Shaped the product flow: lead capture first, and the merchant tab appears only after a lead is onboarded onto Bangla QR.",
+      "Secured end to end with device binding and reverse-engineering hardening, checked with MobSF and other reverse-engineering tools.",
+    ],
+    tech: [
+      "Flutter",
+      "Clean Architecture",
+      "Dependency injection",
+      "Device binding",
+      "MobSF",
+    ],
+    links: [],
+  },
+  {
+    title: "EasyGuard",
+    kicker: "Full-stack product · Android and iOS · Node.js backend",
+    description:
+      "A parental-control suite: native parent and child apps backed by a real-time Node.js service.",
+    highlights: [
+      "Architected the two-app system with QR-based device pairing. Parent commands reach the child device in about 2 to 3 seconds over Socket.IO and Firebase.",
+      "Backend on Node.js, Express and MongoDB Atlas, with Socket.IO for real-time control.",
+      "Native Android enforcement: app blocking and website filtering through Accessibility, overlay and VPN services, YouTube Shorts and Facebook Reels detection, remote ringer control, and weekly schedules.",
+      "Continuous GPS tracking in a battery-optimized foreground service, PIN-lock security, encrypted transmission and tiered in-app subscriptions.",
+    ],
+    tech: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Swift",
+      "SwiftUI",
+      "Node.js",
+      "Express",
+      "MongoDB Atlas",
+      "Socket.IO",
+      "Firebase",
+    ],
+    links: [],
   },
   {
     title: "flutter-ai-orchestration",
@@ -328,8 +371,9 @@ export const skills: SkillGroup[] = [
     items: [
       "Flutter",
       "Dart",
-      "Kotlin",
+      "Kotlin / Jetpack Compose",
       "Swift / SwiftUI",
+      "Android Accessibility, overlay and VPN services",
       "Clean Architecture",
       "Riverpod",
       "BLoC",
@@ -364,12 +408,13 @@ export const skills: SkillGroup[] = [
   {
     category: "Backend and data",
     items: [
+      "Node.js / Express",
+      "Socket.IO (real-time)",
+      "MongoDB Atlas",
       "Python (FastAPI)",
-      "Node.js",
       "REST",
       "GraphQL",
       "Firebase",
-      "MongoDB",
       "SQLite",
       "Hive",
       "ObjectBox",
