@@ -435,7 +435,7 @@ export const education = [
   {
     degree: "M.Sc. in Computer Science (professional, non-thesis)",
     school: "Jahangirnagar University, Bangladesh",
-    period: "2020 – 2022",
+    period: "2020 – 2021",
     score: "CGPA 3.63 / 4.00",
   },
   {
