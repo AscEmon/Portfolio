@@ -1,7 +1,7 @@
 // Single source of truth for every claim on the site.
 // Edit numbers here and they change everywhere.
 
-export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const links = {
   github: "https://github.com/AscEmon",
@@ -11,7 +11,7 @@ export const links = {
   email: "mailto:sayem227@gmail.com",
   resume: `${BASE_PATH}/resume/Resume_of_Abu_Sayed.pdf`,
   photo: `${BASE_PATH}/images/abu-sayed-profile.jpg`,
-}
+};
 
 export const profile = {
   name: "Abu Sayed Chowdhury",
@@ -20,29 +20,35 @@ export const profile = {
   roleLine: "Senior Software Specialist at SSL Wireless · Dhaka, Bangladesh",
   summary:
     "I design security-first mobile systems for banking and fintech, automate the CI/CD pipelines around them, and research how LLMs behave on real software-engineering data. I lead by turning team practice into tools and standards that other engineers then ship with.",
-  openTo: ["Senior mobile engineering", "Mobile security", "Applied AI / LLM", "Research collaboration"],
-}
+  openTo: [
+    "Senior mobile engineering",
+    "Mobile security",
+    "Applied AI / LLM",
+    "Research collaboration",
+  ],
+};
 
 export const stats = [
-  { value: "6.5+", label: "Years in production" },
-  { value: "35+", label: "Apps shipped" },
-  { value: "400K+", label: "Users reached" },
+  { value: "6+", label: "Years in production" },
+  { value: "25+", label: "Apps shipped" },
+  { value: "250K+", label: "Users reached" },
   { value: "15+", label: "Engineers mentored" },
-]
+];
 
 export interface Track {
-  id: string
-  title: string
-  pitch: string
-  points: string[]
-  links: { label: string; href: string }[]
+  id: string;
+  title: string;
+  pitch: string;
+  points: string[];
+  links: { label: string; href: string }[];
 }
 
 export const tracks: Track[] = [
   {
     id: "mobile-security",
     title: "Mobile security",
-    pitch: "Bind the device, attest the app, protect the token, and never trust the client alone.",
+    pitch:
+      "Bind the device, attest the app, protect the token, and never trust the client alone.",
     points: [
       "Hardware-backed device binding with Android Keystore (StrongBox/TEE), Play Integrity attestation and proof-of-possession token binding for banking clients.",
       "Author of fintech_security: root/jailbreak, Frida instrumentation, emulator, VPN/proxy and screen-capture detection for Flutter.",
@@ -50,14 +56,21 @@ export const tracks: Track[] = [
       "PCI-DSS-aware design. Client-side checks are signals; the server makes the decision.",
     ],
     links: [
-      { label: "fintech_security", href: "https://pub.dev/packages/fintech_security" },
-      { label: "flutter-ai-orchestration", href: "https://github.com/AscEmon/flutter-ai-orchestration" },
+      {
+        label: "fintech_security",
+        href: "https://pub.dev/packages/fintech_security",
+      },
+      {
+        label: "flutter-ai-orchestration",
+        href: "https://github.com/AscEmon/flutter-ai-orchestration",
+      },
     ],
   },
   {
     id: "repo-mining-ci",
     title: "Repo mining and CI/CD",
-    pitch: "Treat CI history as data: mine it, label it, and measure what actually works.",
+    pitch:
+      "Treat CI history as data: mine it, label it, and measure what actually works.",
     points: [
       "CI Doctor mines failed GitHub Actions runs, pairs them with fix commits, redacts secrets and labels them against a 14-category guideline.",
       "Evaluated on a frozen held-out set of 150 failures: LLM diagnosis 74.7% vs 31.3% for a regex baseline, with negative results reported.",
@@ -79,17 +92,22 @@ export const tracks: Track[] = [
       "Research focus: extraction and robustness on mobile runtimes (LiteRT/TFLite, ExecuTorch, Core ML).",
       "Agent engineering with untrusted input in mind: prompt-injection-aware analysis, credential isolation from the model.",
     ],
-    links: [{ label: "Local-model results", href: "https://github.com/AscEmon/ci-doctor#results" }],
+    links: [
+      {
+        label: "Local-model results",
+        href: "https://github.com/AscEmon/ci-doctor#results",
+      },
+    ],
   },
-]
+];
 
 export interface Featured {
-  title: string
-  kicker: string
-  description: string
-  highlights: string[]
-  tech: string[]
-  links: { label: string; href: string }[]
+  title: string;
+  kicker: string;
+  description: string;
+  highlights: string[];
+  tech: string[];
+  links: { label: string; href: string }[];
 }
 
 export const featured: Featured[] = [
@@ -104,8 +122,17 @@ export const featured: Featured[] = [
       "Built for hostile input: prompt-injection-aware analyzer, audited secret redaction, read-only tokens, fix commit never shown to the model.",
       "About 1,190 offline tests. Paper draft and dataset release in progress.",
     ],
-    tech: ["Python 3.12", "uv", "LLM agents", "GitHub Actions", "pytest", "mypy"],
-    links: [{ label: "Repository", href: "https://github.com/AscEmon/ci-doctor" }],
+    tech: [
+      "Python 3.12",
+      "uv",
+      "LLM agents",
+      "GitHub Actions",
+      "pytest",
+      "mypy",
+    ],
+    links: [
+      { label: "Repository", href: "https://github.com/AscEmon/ci-doctor" },
+    ],
   },
   {
     title: "fintech_security",
@@ -118,7 +145,9 @@ export const featured: Featured[] = [
       "Documented limits: client-side checks can be bypassed, so pair them with server-side controls.",
     ],
     tech: ["Flutter", "Dart", "Kotlin", "Swift", "NDK"],
-    links: [{ label: "pub.dev", href: "https://pub.dev/packages/fintech_security" }],
+    links: [
+      { label: "pub.dev", href: "https://pub.dev/packages/fintech_security" },
+    ],
   },
   {
     title: "flutter-ai-orchestration",
@@ -127,11 +156,16 @@ export const featured: Featured[] = [
       "One-command setup that makes AI coding agents safe to use on a production Flutter codebase.",
     highlights: [
       "Guard hooks, allow/deny permissions, secret scanning, and scoped subagents.",
-      "A Stop gate blocks \"done\" until the rules, analyzer and tests pass.",
+      'A Stop gate blocks "done" until the rules, analyzer and tests pass.',
       "The same gate runs in CI for humans and agents.",
     ],
     tech: ["Claude Code", "Shell", "Hooks", "MCP", "CI"],
-    links: [{ label: "Repository", href: "https://github.com/AscEmon/flutter-ai-orchestration" }],
+    links: [
+      {
+        label: "Repository",
+        href: "https://github.com/AscEmon/flutter-ai-orchestration",
+      },
+    ],
   },
   {
     title: "FlutterShip",
@@ -171,7 +205,7 @@ export const featured: Featured[] = [
     description:
       "Coerces JSON values to safe types so inconsistent backend responses stop crashing apps.",
     highlights: [
-      "Removes a whole class of \"type X is not a subtype of type Y\" runtime errors.",
+      'Removes a whole class of "type X is not a subtype of type Y" runtime errors.',
       "Includes a model-transformation CLI.",
     ],
     tech: ["Dart", "Flutter", "JSON"],
@@ -180,7 +214,7 @@ export const featured: Featured[] = [
       { label: "GitHub", href: "https://github.com/AscEmon/autosafe_json" },
     ],
   },
-]
+];
 
 export const leadership = [
   {
@@ -199,14 +233,14 @@ export const leadership = [
     title: "Grew engineers",
     body: "Mentored 15+ developers into Flutter and Clean Architecture, and led delivery of 15+ banking, payments and enterprise apps.",
   },
-]
+];
 
 export interface Experience {
-  title: string
-  company: string
-  period: string
-  location: string
-  points: string[]
+  title: string;
+  company: string;
+  period: string;
+  location: string;
+  points: string[];
 }
 
 export const experiences: Experience[] = [
@@ -265,7 +299,7 @@ export const experiences: Experience[] = [
       "Published apps to the Play Store.",
     ],
   },
-]
+];
 
 export const research = [
   {
@@ -281,34 +315,106 @@ export const research = [
     href: "",
   },
   {
-    title: "Emotion Detection and Empathetic Response Generation in Bengali Chatbots with Transformer Based mBERT",
+    title:
+      "Emotion Detection and Empathetic Response Generation in Bengali Chatbots with Transformer Based mBERT",
     status: "Published, ICCIT 2025",
     body: "Low-resource NLP. Second author.",
     href: "https://ieeexplore.ieee.org/document/11490177",
   },
-]
+];
 
 export interface SkillGroup {
-  category: string
-  items: string[]
+  category: string;
+  items: string[];
 }
 
 export const skills: SkillGroup[] = [
   {
     category: "Mobile security",
-    items: ["MobSF / mobsfscan", "Android Keystore (StrongBox)", "Secure Enclave", "Play Integrity", "Device and token binding", "APK reverse engineering", "Biometric auth"],
+    items: [
+      "MobSF / mobsfscan",
+      "Android Keystore (StrongBox)",
+      "Secure Enclave",
+      "Play Integrity",
+      "Device and token binding",
+      "APK reverse engineering",
+      "Biometric auth",
+    ],
   },
-  { category: "Mobile engineering", items: ["Flutter", "Dart", "Kotlin", "Swift / SwiftUI", "Clean Architecture", "Riverpod", "BLoC", "GetX"] },
-  { category: "CI/CD and release", items: ["GitLab CI", "GitHub Actions", "Jenkins", "Bitbucket Pipelines", "Codemagic", "Docker"] },
+  {
+    category: "Mobile engineering",
+    items: [
+      "Flutter",
+      "Dart",
+      "Kotlin",
+      "Swift / SwiftUI",
+      "Clean Architecture",
+      "Riverpod",
+      "BLoC",
+      "GetX",
+    ],
+  },
+  {
+    category: "CI/CD and release",
+    items: [
+      "GitLab CI",
+      "GitHub Actions",
+      "Jenkins",
+      "Bitbucket Pipelines",
+      "Codemagic",
+      "Docker",
+    ],
+  },
   {
     category: "AI and agents",
-    items: ["LLM tool-calling", "LangGraph", "Gemini / Claude / OpenAI APIs", "Ollama (local models)", "MCP", "Google ADK", "n8n", "Eval design (frozen test sets, κ, McNemar)"],
+    items: [
+      "LLM tool-calling",
+      "LangGraph",
+      "Gemini / Claude / OpenAI APIs",
+      "Ollama (local models)",
+      "MCP",
+      "Google ADK",
+      "n8n",
+      "Eval design (frozen test sets, κ, McNemar)",
+    ],
   },
-  { category: "Backend and data", items: ["Python (FastAPI)", "Node.js", "REST", "GraphQL", "Firebase", "MongoDB", "SQLite", "Hive", "ObjectBox"] },
-  { category: "Studying now", items: ["LiteRT / TFLite", "ExecuTorch", "Core ML", "Model extraction and robustness on mobile runtimes"] },
-]
+  {
+    category: "Backend and data",
+    items: [
+      "Python (FastAPI)",
+      "Node.js",
+      "REST",
+      "GraphQL",
+      "Firebase",
+      "MongoDB",
+      "SQLite",
+      "Hive",
+      "ObjectBox",
+    ],
+  },
+  {
+    category: "Studying now",
+    items: [
+      "LiteRT / TFLite",
+      "ExecuTorch",
+      "Core ML",
+      "Model extraction and robustness on mobile runtimes",
+    ],
+  },
+];
 
 export const education = [
-  { degree: "M.Sc. in Computer Science (professional, non-thesis)", school: "Jahangirnagar University, Bangladesh", period: "2020 – 2022", score: "CGPA 3.63 / 4.00" },
-  { degree: "B.Sc. in Computer Science", school: "Bangladesh Army International University of Science and Technology", period: "2016 – 2020", score: "CGPA 3.87 / 4.00" },
-]
+  {
+    degree: "M.Sc. in Computer Science (professional, non-thesis)",
+    school: "Jahangirnagar University, Bangladesh",
+    period: "2020 – 2022",
+    score: "CGPA 3.63 / 4.00",
+  },
+  {
+    degree: "B.Sc. in Computer Science",
+    school:
+      "Bangladesh Army International University of Science and Technology",
+    period: "2016 – 2020",
+    score: "CGPA 3.87 / 4.00",
+  },
+];
