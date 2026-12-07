@@ -37,10 +37,10 @@ jobs:
         with:
           node-version: "22"
       
+      # Version comes from "packageManager" in package.json, so CI and local match the lockfile.
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 8
           run_install: false
       
       - name: Get pnpm store directory
@@ -56,14 +56,10 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
       
+      # next.config.mjs already sets basePath, output: "export" and unoptimized images,
+      # so the action must not rewrite it (no static_site_generator).
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          # Automatically inject basePath in your Next.js configuration file and disable
-          # server side image optimization (https://nextjs.org/docs/api-reference/next/image#unoptimized).
-          #
-          # You may remove this line if you want to manage the configuration yourself.
-          static_site_generator: next
       
       - name: Restore cache
         uses: actions/cache@v4
@@ -76,11 +72,15 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
       
+      # Frozen lockfile + no lifecycle scripts: reproducible builds, no surprise code from dependencies.
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
-      
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Typecheck
+        run: pnpm typecheck
+
       - name: Build with Next.js
-        run: pnpm next build
+        run: pnpm build
       
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
