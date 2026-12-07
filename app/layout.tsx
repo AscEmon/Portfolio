@@ -9,7 +9,7 @@ import "./globals.css"
 const SITE_URL = "https://ascemon.github.io/Portfolio"
 const TITLE = `${profile.name} — ${profile.headline}: ${profile.focus}`
 const DESCRIPTION =
-  "Senior Software Engineer building security-first mobile systems for banking and fintech, CI/CD automation, and research on LLMs and on-device ML security. Flutter, Python, Android and iOS."
+  "Senior Software Engineer: software engineering for AI, mobile security, CI/CD and on-device LLM security. Security-first Flutter systems for banking; open-source CI Doctor and FlutterShip."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ascemon.github.io"),
@@ -35,8 +35,18 @@ const personJsonLd = {
   worksFor: { "@type": "Organization", name: "SSL Wireless" },
   url: SITE_URL,
   address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
-  knowsAbout: ["Mobile security", "Flutter", "CI/CD", "Mining software repositories", "On-device LLM security", "AI agents"],
-  sameAs: [links.github, links.linkedin, links.medium, links.orcid],
+  knowsAbout: [
+    "Software engineering for AI",
+    "Empirical software engineering",
+    "Mining software repositories",
+    "Mobile security",
+    "Flutter",
+    "CI/CD",
+    "On-device LLM security",
+    "NLP",
+    "AI agents",
+  ],
+  sameAs: [links.github, links.linkedin, links.medium, links.orcid, links.scholar],
 }
 
 export default function RootLayout({

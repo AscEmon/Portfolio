@@ -14,6 +14,7 @@ import {
   links,
   profile,
   research,
+  researchInterests,
   skills,
   stats,
   tracks,
@@ -329,6 +330,13 @@ export function ResearchSection() {
       intro="Empirical, reproducible work on the security and reliability of AI-assisted software engineering."
       muted
     >
+      <div className="mb-8 flex flex-wrap gap-2" aria-label="Research interests">
+        {researchInterests.map((interest) => (
+          <Badge key={interest} variant="outline">
+            {interest}
+          </Badge>
+        ))}
+      </div>
       <div className="grid gap-6 md:grid-cols-3">
         {research.map((item) => (
           <Card key={item.title} className="flex flex-col">
@@ -349,6 +357,10 @@ export function ResearchSection() {
         ORCID:{" "}
         <a href={links.orcid} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
           0009-0004-8061-4447
+        </a>
+        {" · "}
+        <a href={links.scholar} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+          Google Scholar
         </a>
       </p>
     </Section>

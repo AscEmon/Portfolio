@@ -8,6 +8,7 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/abu-sayed-chowdhury/",
   medium: "https://medium.com/@sayem227",
   orcid: "https://orcid.org/0009-0004-8061-4447",
+  scholar: "https://scholar.google.com/citations?user=TkDpRgsAAAAJ&hl=en",
   email: "mailto:sayem227@gmail.com",
   resume: `${BASE_PATH}/resume/Resume_of_Abu_Sayed.pdf`,
   photo: `${BASE_PATH}/images/abu-sayed-profile.jpg`,
@@ -16,7 +17,8 @@ export const links = {
 export const profile = {
   name: "Abu Sayed Chowdhury",
   headline: "Senior Software Engineer",
-  focus: "Mobile Security · CI/CD · Applied AI",
+  focus:
+    "Software Engineering for AI · Mobile Security · CI/CD · On-Device LLM",
   roleLine: "Senior Software Specialist at SSL Wireless · Dhaka, Bangladesh",
   summary:
     "I design security-first mobile systems for banking and fintech, automate the CI/CD pipelines around them, and research how LLMs behave on real software-engineering data. I lead by turning team practice into tools and standards that other engineers then ship with.",
@@ -28,10 +30,20 @@ export const profile = {
   ],
 };
 
+// Shown as chips in the Research section. Mirrors the headline on the GitHub profile.
+export const researchInterests = [
+  "Software engineering for AI",
+  "Empirical software engineering",
+  "Mining software repositories (CI/CD)",
+  "Mobile security",
+  "On-device LLM security",
+  "NLP",
+];
+
 export const stats = [
-  { value: "6+", label: "Years in production" },
-  { value: "25+", label: "Apps shipped" },
-  { value: "250K+", label: "Users reached" },
+  { value: "6.5+", label: "Years in production" },
+  { value: "35+", label: "Apps shipped" },
+  { value: "400K+", label: "Users reached" },
   { value: "15+", label: "Engineers mentored" },
 ];
 
@@ -51,19 +63,16 @@ export const tracks: Track[] = [
       "Bind the device, attest the app, protect the token, and never trust the client alone.",
     points: [
       "Hardware-backed device binding with Android Keystore (StrongBox/TEE), Play Integrity attestation and proof-of-possession token binding for banking clients.",
-      "Author of fintech_security: root/jailbreak, Frida instrumentation, emulator, VPN/proxy and screen-capture detection for Flutter.",
+      "Secrets handled by design: an AES-256-GCM credential vault the model never sees (FlutterShip), and secret deny-lists plus guard hooks for AI agents (flutter-ai-orchestration).",
       "Security as pipeline code: MobSF source and binary scanning built into shared CI templates.",
       "PCI-DSS-aware design. Client-side checks are signals; the server makes the decision.",
     ],
     links: [
       {
-        label: "fintech_security",
-        href: "https://pub.dev/packages/fintech_security",
-      },
-      {
         label: "flutter-ai-orchestration",
         href: "https://github.com/AscEmon/flutter-ai-orchestration",
       },
+      { label: "FlutterShip", href: "https://github.com/AscEmon/fluttership" },
     ],
   },
   {
@@ -135,21 +144,6 @@ export const featured: Featured[] = [
     ],
   },
   {
-    title: "fintech_security",
-    kicker: "Open source · Flutter plugin · Mobile security",
-    description:
-      "Runtime threat detection for Android and iOS, with a ready-made blocking UI. MIT licensed.",
-    highlights: [
-      "Root and jailbreak, VPN and proxy (live monitoring), emulator, developer-mode and accessibility-service detection.",
-      "Screenshot and screen-recording prevention; opt-in USB-debugging and Frida/instrumentation detection.",
-      "Documented limits: client-side checks can be bypassed, so pair them with server-side controls.",
-    ],
-    tech: ["Flutter", "Dart", "Kotlin", "Swift", "NDK"],
-    links: [
-      { label: "pub.dev", href: "https://pub.dev/packages/fintech_security" },
-    ],
-  },
-  {
     title: "flutter-ai-orchestration",
     kicker: "Open source · AI-native engineering harness",
     description:
@@ -184,34 +178,22 @@ export const featured: Featured[] = [
     ],
   },
   {
-    title: "ssl_cli",
+    title: "ssl_cli and autosafe_json",
     kicker: "Open source · Developer tooling",
     description:
-      "Scaffolds production Flutter apps with Clean Architecture, so a new project or module starts on the team standard.",
+      "Two Dart packages that keep production Flutter apps consistent on one architecture and resistant to bad API data.",
     highlights: [
-      "Generates domain, data and presentation layers; Riverpod or Bloc chosen at scaffold time.",
-      "Automates flavored and obfuscated builds, asset sync and APK sharing.",
-      "Used to generate the architecture of the mobile team's multi-client banking apps.",
+      "ssl_cli scaffolds Clean Architecture projects and modules (Riverpod or Bloc chosen at scaffold time) and automates flavored, obfuscated builds.",
+      'autosafe_json coerces JSON to safe types, removing a class of "type X is not a subtype of type Y" runtime errors; includes a model-transformation CLI.',
+      "Both are used in the mobile team's production banking apps.",
     ],
-    tech: ["Dart", "CLI", "Clean Architecture", "Riverpod", "Bloc"],
+    tech: ["Dart", "CLI", "Clean Architecture", "Riverpod", "Bloc", "JSON"],
     links: [
-      { label: "pub.dev", href: "https://pub.dev/packages/ssl_cli" },
-      { label: "GitHub", href: "https://github.com/AscEmon/SSL_CLI" },
-    ],
-  },
-  {
-    title: "autosafe_json",
-    kicker: "Open source · Dart package",
-    description:
-      "Coerces JSON values to safe types so inconsistent backend responses stop crashing apps.",
-    highlights: [
-      'Removes a whole class of "type X is not a subtype of type Y" runtime errors.',
-      "Includes a model-transformation CLI.",
-    ],
-    tech: ["Dart", "Flutter", "JSON"],
-    links: [
-      { label: "pub.dev", href: "https://pub.dev/packages/autosafe_json" },
-      { label: "GitHub", href: "https://github.com/AscEmon/autosafe_json" },
+      { label: "ssl_cli on pub.dev", href: "https://pub.dev/packages/ssl_cli" },
+      {
+        label: "autosafe_json on pub.dev",
+        href: "https://pub.dev/packages/autosafe_json",
+      },
     ],
   },
 ];
@@ -372,6 +354,7 @@ export const skills: SkillGroup[] = [
       "LangGraph",
       "Gemini / Claude / OpenAI APIs",
       "Ollama (local models)",
+      "NLP (transformers, mBERT fine-tuning)",
       "MCP",
       "Google ADK",
       "n8n",
